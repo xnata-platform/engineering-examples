@@ -22,3 +22,7 @@ Follow the numbered comments in [Program.cs](Program.cs). Closed hierarchies are
 ## Sources
 
 - [Microsoft documentation 1](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/closed)
+
+## Compiler exercise
+
+In Domain/Outcome.cs, change `public record Accepted` to `public sealed record Accepted`, then run `dotnet build dotnet/closed-descendant-boundary/Demo.csproj` from the repository root. The consumer’s WarehouseAccepted declaration is rejected with CS0509. Restore the declaration before rerunning the console example.
