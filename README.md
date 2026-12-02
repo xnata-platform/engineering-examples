@@ -17,3 +17,13 @@ Small runnable examples from [XNata engineering posts](https://www.linkedin.com/
 | [The operation took minus 270 seconds.](dotnet/elapsed-time-clock/) | .NET 10 | Choose UTC instants for shared dates and monotonic timestamps for local elapsed intervals. |
 | [Three spellings. How many HashSet entries?](dotnet/collection-expression-comparer/) | .NET 11 | Preserve comparer semantics when adopting collection expression arguments. |
 | [A new result case should reach every switch.](dotnet/union-result-cases/) | .NET 11 | Keep explicit result-case handling where a new outcome needs a deliberate decision. |
+| [The loop finished. One result was never observed.](dotnet/wheneach-inner-faults/) | .NET 10 | Observe the yielded tasks and put exception handling at the scope required by the consumer’s failure policy. |
+| [Cancellation turned into SemaphoreFullException.](dotnet/semaphore-canceled-release/) | .NET 10 | Pair release with successful acquisition and preserve the original wait failure. |
+| [The task completed before its state was ready.](dotnet/tcs-state-publication/) | .NET 10 | Publish required state before completing a task, and make the reentrancy policy explicit. |
+| [That ValueTask belonged to an earlier operation.](dotnet/valuetask-source-reuse/) | .NET 10 | Consume a ValueTask according to its contract and materialize one shared Task when repeated observation is required. |
+| [Quantity was 3. The API read Units as 0.](dotnet/json-unmapped-contract/) | .NET 10 | Choose an explicit unknown-member policy and test schema drift independently of successful JSON parsing. |
+| [The value came back. The stale update succeeded.](dotnet/dictionary-aba-records/) | .NET 10 | Include a non-reused revision when comparison must detect intervening state transitions. |
+| [The method returned. Its reader was already disposed.](dotnet/deferred-reader-lifetime/) | .NET 10 | Keep resource ownership inside the iterator that consumes the resource, and dispose the enumerator. |
+| [Four index lookups. Ten iterator yields.](dotnet/extension-indexer-cost/) | .NET 11 | Review the underlying access complexity when extension syntax makes a lazy sequence look indexable. |
+| [A closed root still had an external descendant.](dotnet/closed-descendant-boundary/) | .NET 11 | Choose closed and sealed at the level of the hierarchy whose extension policy you need to control. |
+| [The batch was rejected after its first write.](dotnet/labeled-continue-partial-batch/) | .NET 11 | Separate the decision to accept a batch from committing its effects. |
