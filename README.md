@@ -27,3 +27,15 @@ Small runnable examples from [XNata engineering posts](https://www.linkedin.com/
 | [Four index lookups. Ten iterator yields.](dotnet/extension-indexer-cost/) | .NET 11 | Review the underlying access complexity when extension syntax makes a lazy sequence look indexable. |
 | [A closed root still had an external descendant.](dotnet/closed-descendant-boundary/) | .NET 11 | Choose closed and sealed at the level of the hierarchy whose extension policy you need to control. |
 | [The batch was rejected after its first write.](dotnet/labeled-continue-partial-batch/) | .NET 11 | Separate the decision to accept a batch from committing its effects. |
+| [The tenant filter ran after the damage.](dotnet/rag-tenant-topk/) | .NET 11 | Scope candidate retrieval before top-k; recheck authorization at context emission. |
+| [Same dimensions. Different embedding spaces.](dotnet/rag-embedding-space/) | .NET 11 | Version the embedding space, not just the vector length. |
+| [Adding the scores changed the wrong thing.](dotnet/rag-reciprocal-rank-fusion/) | .NET 11 | Fuse ranks from incompatible score scales, then evaluate the resulting ranking. |
+| [One large hit hid two usable sources.](dotnet/rag-context-budget/) | .NET 11 | Keep searching after an oversized candidate while accounting for the complete prompt budget. |
+| [The citation existed. The quote did not.](dotnet/rag-citation-evidence/) | .NET 11 | Bind citations to an actual retrieved revision and a nonempty quote; assess claim support separately. |
+| [Retrieved text asked for a write operation.](dotnet/rag-tool-policy/) | .NET 11 | Treat model tool proposals as untrusted input; authorize the actual operation using server context. |
+| [The answer survived a permission change.](dotnet/rag-cache-policy-version/) | .NET 11 | An answer-cache identity includes current authorization and generation dependencies. |
+| [The slower indexer restored the old document.](dotnet/rag-ingestion-stale-write/) | .NET 11 | Commit a newer document generation conditionally; worker completion order is not document order. |
+| [The rejected answer had already reached the user.](dotnet/rag-stream-commit/) | .NET 11 | Separate provisional generation from the commit of verified output. |
+| [The dashboard said 99%. A query still failed.](dotnet/rag-evaluation-denominator/) | .NET 11 | Specify the unit, cutoff and aggregation of a retrieval metric; inspect hard-query slices. |
+
+The [ten-day RAG / AI lab index](dotnet/rag-labs.md) explains the local-fixture scope and links all solutions.
