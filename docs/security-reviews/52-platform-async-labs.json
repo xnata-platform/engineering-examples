@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "method": "focused-review",
+  "result": "passed",
+  "capability_unavailable": true,
+  "base_sha": "6f0cb1132865cd6997a104f5574a2a83c88c8410",
+  "reviewed_blobs": {
+    "dotnet/consumer-rate-concurrency/Program.cs": "28c3e645eb4b4ea006753aeec4c64deab01ea753",
+    "dotnet/embedding-projection-identity/Program.cs": "9cb8b50da75106ad7f2b65be7b1375780667b507",
+    "dotnet/platform-async-labs.md": "758f2c5f01c0e031c97cb963585bb19e80df2d57",
+    "dotnet/rabbit-channel-ownership/Program.cs": "e1b6fad1b5c06f2b5a163c31afff25757dc14783",
+    "dotnet/rabbit-confirm-business-boundary/Program.cs": "0bdf7c73a9aa7cd44e62b85bc5cebda4cb86866b",
+    "dotnet/rabbit-cumulative-ack/Program.cs": "45d80ff95904348e90c74fee3ecc576b807e9e61",
+    "dotnet/rabbit-mandatory-confirm/Program.cs": "33b8c827b5cca20c303b8ce935422ec983dfb712",
+    "dotnet/rag-session-operation-gate/Demo.csproj": "d1bf96c0a5065f9f13ae18675b56804ac1a0b3b5",
+    "dotnet/rag-session-operation-gate/Program.cs": "82bad3912a5331683c7e5211bf5962d0bdb60cd0",
+    "dotnet/rag-session-operation-gate/global.json": "b840a0cb07936155f2125b3e2b972a42823efc6f",
+    "dotnet/run-platform-labs.py": "c00335e864058362d41fb7cf6dc650624761e908",
+    "verification/platform-async-labs.json": "33a9acd2733c71306c5b5b83a20549c7f9ee590a"
+  },
+  "checks": [
+    {
+      "result": "passed",
+      "evidence": "verification/platform-async-labs.json:13 passing executable labs; per-lab SDK11.0.101, RabbitMQ4.2.4; exact runtime source SHA256s"
+    },
+    {
+      "result": "passed",
+      "evidence": "Runner diff: random per-run broker credentials; private0600 temporary env file; child env only, no credential output; loopback random port; finite command/readiness timeouts; finally removes exact owned container and anonymous volumes"
+    },
+    {
+      "result": "passed",
+      "evidence": "Programs: SQL inputs parameterized where dynamic; table names/constants fixture-owned; no private packages, live model calls, production configuration or real user data; hash is change detection only"
+    },
+    {
+      "result": "passed",
+      "evidence": "Independent Standards and Spec review of all13 standalone labs and adapted source boundaries; no remaining runtime code findings"
+    }
+  ]
+}
