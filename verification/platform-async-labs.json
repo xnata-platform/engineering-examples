@@ -1,0 +1,129 @@
+{
+  "invoker_sdk": "11.0.101",
+  "broker_image": "rabbitmq:4.2.4",
+  "labs": [
+    {
+      "slug": "rabbit-mandatory-confirm",
+      "sdk": "11.0.101",
+      "result": "passed",
+      "stdout": "Confirmed, mandatory=false: unroutable publish completed.\nConfirmed, mandatory=true: unroutable publish rejected."
+    },
+    {
+      "slug": "rabbit-confirm-business-boundary",
+      "sdk": "11.0.101",
+      "result": "passed",
+      "stdout": "After publisher confirm: queued=1, completed orders=0.\nAfter handler and consumer ack: completed orders=1."
+    },
+    {
+      "slug": "rabbit-delivery-memory",
+      "sdk": "11.0.101",
+      "result": "passed",
+      "stdout": "Borrowed after reuse: ????????; owned copy: order-42."
+    },
+    {
+      "slug": "rabbit-cumulative-ack",
+      "sdk": "11.0.101",
+      "result": "passed",
+      "stdout": "multiple=True: unfinished first delivery requeued=0.\nmultiple=False: unfinished first delivery requeued=1."
+    },
+    {
+      "slug": "rabbit-channel-ownership",
+      "sdk": "11.0.101",
+      "result": "passed",
+      "stdout": "Shared owner: overlap detected. Per-operation owners: both completed."
+    },
+    {
+      "slug": "outbox-atomic-enlistment",
+      "sdk": "11.0.101",
+      "result": "passed",
+      "stdout": "Separate commits: orders=1, outbox=0.\nOne transaction: rollback=0/0, commit=1/1."
+    },
+    {
+      "slug": "outbox-replay-inbox",
+      "sdk": "11.0.101",
+      "result": "passed",
+      "stdout": "Replay: naive effects=2; transactional inbox effects=1; failed claim rolled back."
+    },
+    {
+      "slug": "retry-capped-jitter",
+      "sdk": "11.0.101",
+      "result": "passed",
+      "stdout": "Attempt 4, seconds: 8, 7,5, 7, 6,5, 6\nHuge attempt capped at 30 seconds; sample bounds checked."
+    },
+    {
+      "slug": "embedding-cardinality-guard",
+      "sdk": "11.0.101",
+      "result": "passed",
+      "stdout": "Zip wrote 2/3 pairs. Guard rejected short/extra results; valid batch wrote 3."
+    },
+    {
+      "slug": "embedding-projection-identity",
+      "sdk": "11.0.101",
+      "result": "passed",
+      "stdout": "Same text: text-only skip=True; projection-aware skip=False.\nUnchanged projection stable; status and price changes detected."
+    },
+    {
+      "slug": "rag-readexactly-frame",
+      "sdk": "11.0.101",
+      "result": "passed",
+      "stdout": "Single Read: 2/11 bytes. ReadExactly: 11/11. Truncated frame rejected."
+    },
+    {
+      "slug": "rag-session-operation-gate",
+      "sdk": "11.0.101",
+      "result": "passed",
+      "stdout": "Split operation: counter=1. Whole-operation gate: counter=2."
+    },
+    {
+      "slug": "consumer-rate-concurrency",
+      "sdk": "11.0.101",
+      "result": "passed",
+      "stdout": "Six available rate tokens: rate-only peak=6, with concurrency cap peak=2."
+    }
+  ],
+  "broker_version": "4.2.4",
+  "verified_on": "2026-12-26",
+  "scope": "13 local correctness labs;3 real broker cases; no failover or production guarantee",
+  "source_sha256": {
+    "dotnet/rabbit-mandatory-confirm/Program.cs": "c0d643ffc819d8a59860f41dd1d1d33ab0086411cd293633cca87fd3a1b63b87",
+    "dotnet/rabbit-mandatory-confirm/Demo.csproj": "aeb11baad6bc7c9a729bf6133173a17857edf2bc0f8c013515b0ab92b7ce2848",
+    "dotnet/rabbit-mandatory-confirm/global.json": "496f2bca312dcf14ca953bc1cfc82e49faaabd3dbe0f7ab1d9dcf828bf16a5fd",
+    "dotnet/rabbit-confirm-business-boundary/Program.cs": "89875af53923d675238c89da06f5bf5a8d4b48712921be739056972f8f266f3e",
+    "dotnet/rabbit-confirm-business-boundary/Demo.csproj": "aeb11baad6bc7c9a729bf6133173a17857edf2bc0f8c013515b0ab92b7ce2848",
+    "dotnet/rabbit-confirm-business-boundary/global.json": "496f2bca312dcf14ca953bc1cfc82e49faaabd3dbe0f7ab1d9dcf828bf16a5fd",
+    "dotnet/rabbit-delivery-memory/Program.cs": "fbe2aff86a065aaf83c3b5fa0e59b27e2a936664fc56ed153b2708787afc75c0",
+    "dotnet/rabbit-delivery-memory/Demo.csproj": "56860436b6c16a622a077c41178c73fd73c909051346fcc1253cd9ef241dadb2",
+    "dotnet/rabbit-delivery-memory/global.json": "496f2bca312dcf14ca953bc1cfc82e49faaabd3dbe0f7ab1d9dcf828bf16a5fd",
+    "dotnet/rabbit-cumulative-ack/Program.cs": "097141e008651cf4f109907d047c0ae114b834777e0adb9f6a9b4c2c4d961ca6",
+    "dotnet/rabbit-cumulative-ack/Demo.csproj": "aeb11baad6bc7c9a729bf6133173a17857edf2bc0f8c013515b0ab92b7ce2848",
+    "dotnet/rabbit-cumulative-ack/global.json": "496f2bca312dcf14ca953bc1cfc82e49faaabd3dbe0f7ab1d9dcf828bf16a5fd",
+    "dotnet/rabbit-channel-ownership/Program.cs": "35119bdc7acd87c2d8932b69ab9a57312af64471994ab5dd4c1df3fcd24f9ed7",
+    "dotnet/rabbit-channel-ownership/Demo.csproj": "56860436b6c16a622a077c41178c73fd73c909051346fcc1253cd9ef241dadb2",
+    "dotnet/rabbit-channel-ownership/global.json": "496f2bca312dcf14ca953bc1cfc82e49faaabd3dbe0f7ab1d9dcf828bf16a5fd",
+    "dotnet/outbox-atomic-enlistment/Program.cs": "e931ce397611cff23562d3cfeb640d57d9c1a5fbd1e9cc6649916b486815ea5c",
+    "dotnet/outbox-atomic-enlistment/Demo.csproj": "2ec25b2030904760d6963e1598fe5a0553faceba9c009ee340f2dd9bf64d0528",
+    "dotnet/outbox-atomic-enlistment/global.json": "496f2bca312dcf14ca953bc1cfc82e49faaabd3dbe0f7ab1d9dcf828bf16a5fd",
+    "dotnet/outbox-replay-inbox/Program.cs": "52cde0dc98f780a65334d83c0d8a3b8d0cba5be03234432b6d6eff4a958b4610",
+    "dotnet/outbox-replay-inbox/Demo.csproj": "2ec25b2030904760d6963e1598fe5a0553faceba9c009ee340f2dd9bf64d0528",
+    "dotnet/outbox-replay-inbox/global.json": "496f2bca312dcf14ca953bc1cfc82e49faaabd3dbe0f7ab1d9dcf828bf16a5fd",
+    "dotnet/retry-capped-jitter/Program.cs": "60282c4536f7a7fc8728ce53fb5f6919e43c20c168ba1918d547184ae354d216",
+    "dotnet/retry-capped-jitter/Demo.csproj": "56860436b6c16a622a077c41178c73fd73c909051346fcc1253cd9ef241dadb2",
+    "dotnet/retry-capped-jitter/global.json": "496f2bca312dcf14ca953bc1cfc82e49faaabd3dbe0f7ab1d9dcf828bf16a5fd",
+    "dotnet/embedding-cardinality-guard/Program.cs": "41a7a22d23fcb2dd73d27517dee73a00184e1a014e7d53f0e8c18d3cdf70be4e",
+    "dotnet/embedding-cardinality-guard/Demo.csproj": "56860436b6c16a622a077c41178c73fd73c909051346fcc1253cd9ef241dadb2",
+    "dotnet/embedding-cardinality-guard/global.json": "496f2bca312dcf14ca953bc1cfc82e49faaabd3dbe0f7ab1d9dcf828bf16a5fd",
+    "dotnet/embedding-projection-identity/Program.cs": "5599ad5e5d64177e537a9e884407b3cfcd0034b24eced6614a6958af62bef586",
+    "dotnet/embedding-projection-identity/Demo.csproj": "56860436b6c16a622a077c41178c73fd73c909051346fcc1253cd9ef241dadb2",
+    "dotnet/embedding-projection-identity/global.json": "496f2bca312dcf14ca953bc1cfc82e49faaabd3dbe0f7ab1d9dcf828bf16a5fd",
+    "dotnet/rag-readexactly-frame/Program.cs": "c3020c1b91f9c411fe8864da13b060f6f5ee3deeae82ea959203229c36162cd8",
+    "dotnet/rag-readexactly-frame/Demo.csproj": "56860436b6c16a622a077c41178c73fd73c909051346fcc1253cd9ef241dadb2",
+    "dotnet/rag-readexactly-frame/global.json": "496f2bca312dcf14ca953bc1cfc82e49faaabd3dbe0f7ab1d9dcf828bf16a5fd",
+    "dotnet/rag-session-operation-gate/Program.cs": "f51e9707d60d5dae578648b39f0949aa47c537adc4f12f19d91d9f83bd5be648",
+    "dotnet/rag-session-operation-gate/Demo.csproj": "2ec25b2030904760d6963e1598fe5a0553faceba9c009ee340f2dd9bf64d0528",
+    "dotnet/rag-session-operation-gate/global.json": "496f2bca312dcf14ca953bc1cfc82e49faaabd3dbe0f7ab1d9dcf828bf16a5fd",
+    "dotnet/consumer-rate-concurrency/Program.cs": "e54d51f109cb644a0a4c40b70dea8034ac83c3467c418053531e512b82a62238",
+    "dotnet/consumer-rate-concurrency/Demo.csproj": "e7492dd1b004c1ce41a30880b4d37a5ae2f125d56f54cf9febe4df45f0e1a279",
+    "dotnet/consumer-rate-concurrency/global.json": "496f2bca312dcf14ca953bc1cfc82e49faaabd3dbe0f7ab1d9dcf828bf16a5fd",
+    "dotnet/run-platform-labs.py": "6c82add86cf6e987c2eef36ce1a1cf71dee235e254667999aebd2e71133bef63"
+  }
+}
